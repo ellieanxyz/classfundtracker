@@ -1,0 +1,36 @@
+# Class Fund Tracker — Apache Configuration
+# Place this in the project root
+
+Options -Indexes
+ServerSignature Off
+
+# Prevent direct access to includes/
+<FilesMatch "\.(php)$">
+    <If "%{REQUEST_URI} =~ m#/includes/#">
+        Order Deny,Allow
+        Deny from all
+    </If>
+</FilesMatch>
+
+# Protect sensitive files
+<FilesMatch "(\.env|config\.php|db\.php|auth\.php)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Redirect root to index.php
+DirectoryIndex index.php
+
+# Enable rewrite engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /classfundtracker/
+</IfModule>
